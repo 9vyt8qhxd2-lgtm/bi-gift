@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07152f">
+<title>BI GiFt — MINES</title>
+<style>
+:root{--ice:#a9dcff;--cyan:#54c9ff;--gold:#ffd978;--text:#f4f8ff;--muted:#9bb2d1;--line:rgba(151,205,255,.2)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -10%,#214c7a 0,#10294d 35%,#07152f 75%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.34;background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 90px 110px,#bce7ff 99%,transparent),radial-gradient(1px 1px at 160px 70px,#fff 99%,transparent);background-size:190px 160px;animation:snow 16s linear infinite}
+@keyframes snow{to{background-position:0 320px}}
+.wrap{width:min(100% - 24px,620px);margin:auto;padding:17px 0 30px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-weight:950;letter-spacing:2px;font-size:20px;text-shadow:0 0 18px #65caff55}.brand span{color:var(--cyan)}
+.back{color:var(--ice);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:9px 13px;border-radius:13px;background:#ffffff08}
+.hero{text-align:center;margin:8px 0 18px}.kicker{font-size:10px;letter-spacing:2.4px;color:var(--ice);font-weight:850}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;margin:9px 0 7px;letter-spacing:-1.4px}h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+.panel{background:linear-gradient(145deg,#132d53ed,#0a1d3aee);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 35px #0003;padding:15px;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px}.stat{padding:11px 13px;border-radius:14px;background:#071a35a8;border:1px solid #8bcfff20}
+.stat small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;font-weight:850}.stat strong{display:block;margin-top:4px;font-size:21px;color:var(--gold);font-variant-numeric:tabular-nums}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0}
+.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 6px 2px;font-weight:750}
+select{width:100%;background:#0b1c38;color:var(--text);border:1px solid #6aa9d355;border-radius:11px;padding:11px 9px;font:inherit;font-size:13px;outline:none}
+.mult{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid #ffd97855;background:linear-gradient(100deg,#493c2855,#102c4c);border-radius:13px;margin-bottom:14px}
+.mult span{font-size:11px;color:#c5d9ee}.mult strong{font-size:22px;color:var(--gold);text-shadow:0 0 15px #ffd97840}
+.board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;max-width:430px;margin:0 auto}
+.tile{aspect-ratio:1;border:1px solid #80caff35;border-radius:12px;background:linear-gradient(145deg,#1b4773,#10294d);color:#eaf7ff;font-size:clamp(18px,6vw,27px);font-weight:900;box-shadow:inset 0 1px #ffffff18,0 5px 10px #0003;cursor:pointer;transition:transform .13s,background .13s;touch-action:manipulation}
+.tile:active{transform:scale(.94)}.tile:disabled{cursor:default}
+.tile.safe{background:linear-gradient(145deg,#d8efff,#a8d7f5);border-color:#eaf8ff}
+.tile.boom{background:linear-gradient(145deg,#79394a,#44253e);border-color:#ff9eab}
+.actions{display:flex;gap:9px;margin-top:15px}
+button.action{flex:1;border:0;border-radius:13px;padding:13px 10px;font:inherit;font-weight:850;cursor:pointer;touch-action:manipulation}
+.primary{color:#09213a;background:linear-gradient(135deg,#ffe6a1,#ffc95e);box-shadow:0 7px 18px #ffc95e25}
+.secondary{color:var(--ice);background:#ffffff0b;border:1px solid var(--line)!important}
+.status{text-align:center;min-height:22px;margin:12px 0 0;color:var(--ice);font-size:12px;font-weight:650}
+.note{text-align:center;color:var(--muted);font-size:11px;line-height:1.5;margin:10px 0 0}
+footer{text-align:center;color:#7892b6;font-size:10px;margin:17px 0 0;line-height:1.5}
+@media(max-width:390px){.panel{padding:12px}.board{gap:6px}.tile{border-radius:9px}.wrap{width:min(100% - 18px,620px)}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand">BI <span>GiFt</span> ❄</div><a class="back" href="./">← На главную</a></header>
+<section class="hero"><div class="kicker">ЗИМНИЙ СЕЗОН · 2026</div><h1>BI GiFt <em>MINES</em></h1><p class="sub">Открывай плитки по одной и собирай виртуальные очки</p></section>
+<section class="panel">
+ <div class="stats">
+  <div class="stat"><small>ТВОЙ БАЛАНС</small><strong id="bank">0 ⭐</strong></div>
+  <div class="stat"><small>НАБРАНО В ЭТОМ РАУНДЕ</small><strong id="round">0 ⭐</strong></div>
+ </div>
+ <div class="settings">
+  <div class="field"><label for="mines">Ловушки на поле</label><select id="mines"><option value="3">3 ловушки</option><option value="5" selected>5 ловушек</option><option value="8">8 ловушек</option></select></div>
+  <div class="field"><label for="base">Очки за безопасную плитку</label><select id="base"><option value="5">5 ⭐</option><option value="10" selected>10 ⭐</option><option value="20">20 ⭐</option></select></div>
+ </div>
+ <div class="mult"><span id="multLabel">МНОЖИТЕЛЬ · ШАГ 0</span><strong id="mult">×1.00</strong></div>
+ <div class="board" id="board" aria-label="Поле 5 на 5"></div>
+ <div class="actions"><button class="action primary" id="start">Начать игру</button><button class="action secondary" id="again" disabled>Новый раунд</button></div>
+ <p class="status" id="status" aria-live="polite">Нажми «Начать игру», затем открывай плитки по одной.</p>
+ <p class="note">После каждого безопасного открытия применяется коэффициент соответствующего шага. После заданных шагов коэффициент увеличивается на ×0,31 за каждую следующую безопасную плитку. Ловушка завершает раунд. Очки виртуальные, не покупаются и не обмениваются на деньги.</p>
+</section>
+<footer>BI GIFT · Игра на удачу с виртуальными очками. Без ставок и денежных призов.</footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), board=$('board'), status=$('status');
+let bank=Number(localStorage.getItem('bigift_luck_bank')||0), cells=[], active=false, opened=0, streak=0, round=0, mineCount=5;
+const fmt=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:2});
+const multiplierTables={
+  3:[1.10,1.30,1.65,1.96],
+  5:[1.20,1.45,2.01],
+  8:[1.41,1.88,2.22,2.58]
+};
+function multiplier(){
+  const table=multiplierTables[mineCount]||multiplierTables[5];
+  if(streak<=table.length)return table[streak-1];
+  // После заданных пользователем шагов продолжение идёт с приростом +0.31x.
+  return table[table.length-1]+0.31*(streak-table.length);
+}
+function update(){ $('bank').textContent=fmt(bank)+' ⭐';$('round').textContent=fmt(round)+' ⭐';$('mult').textContent='×'+(streak?multiplier():1).toFixed(2);$('multLabel').textContent='МНОЖИТЕЛЬ · ШАГ '+streak}
+function render(){board.innerHTML='';cells.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.className='tile';b.setAttribute('aria-label',c.open?(c.mine?'Ловушка':'Подарок'):'Закрытая плитка');if(c.open){b.disabled=true;if(c.mine){b.classList.add('boom');b.textContent='💥'}else{b.classList.add('safe');b.textContent='🎁'}}else{b.textContent='❄';b.disabled=!active}b.addEventListener('click',()=>pick(i));board.appendChild(b)})}
+function start(){mineCount=Number($('mines').value);cells=Array.from({length:25},()=>({mine:false,open:false}));let n=0;while(n<mineCount){const i=Math.floor(Math.random()*25);if(!cells[i].mine){cells[i].mine=true;n++}}opened=0;streak=0;round=0;active=true;$('again').disabled=false;status.textContent='Раунд начался. Выбирай плитки по одной.';update();render()}
+function end(hit){active=false;cells.forEach(c=>{if(c.mine)c.open=true});status.textContent=hit?'Попалась ловушка! Раунд завершён. Набранные очки остались на балансе.':'Все плитки открыты! Отличный раунд.';render();update()}
+function pick(i){if(!active||cells[i].open)return;const c=cells[i];c.open=true;if(c.mine){end(true);return}opened++;streak++;const earned=Math.round(Number($('base').value)*multiplier()*100)/100;round+=earned;bank+=earned;localStorage.setItem('bigift_luck_bank',String(bank));if(opened===25-mineCount){end(false);return}status.textContent='🎁 Безопасно! +' +fmt(earned)+' ⭐. Можешь открыть следующую плитку.';update();render()}
+$('start').addEventListener('click',start);$('again').addEventListener('click',start);
+cells=Array.from({length:25},()=>({mine:false,open:false}));update();render();
+})();
+</script>
+</body>
+</html>
